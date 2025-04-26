@@ -4,6 +4,7 @@
 
 - パッケージマネージャ: [uv](https://docs.astral.sh/uv/)
 - linter, formatter: [ruff](https://docs.astral.sh/ruff/)
+- git hook マネージャ: [pre-commit](https://pre-commit.com/)
 
 ## 機能一覧
 
