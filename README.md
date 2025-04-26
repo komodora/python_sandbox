@@ -4,7 +4,14 @@
 
 - パッケージマネージャ: [uv](https://docs.astral.sh/uv/)
 - linter, formatter: [ruff](https://docs.astral.sh/ruff/)
+- 型チェック: [mypy](https://www.mypy-lang.org/)
 - git hook マネージャ: [pre-commit](https://pre-commit.com/)
+
+## 準備
+
+```
+pre-commit install
+```
 
 ## 機能一覧
 
