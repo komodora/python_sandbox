@@ -8,11 +8,18 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "mypy>=1.15.0",
-    "pre-commit>=4.2.0",
-    "ruff>=0.11.7",
+  "mypy>=1.15.0",
+  "poethepoet>=0.34.0",
+  "pre-commit>=4.2.0",
+  "ruff>=0.11.7",
 ]
 
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = ["INP", "D", "COM812"]
+
+[tool.poe.tasks]
+lint = "ruff check"
+typecheck = "mypy src"
+check = ["lint", "typecheck"]
+format = "ruff format"
