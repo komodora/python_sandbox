@@ -16,7 +16,7 @@ dev = [
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["INP", "D", "COM812"]
+ignore = ["INP", "D", "COM812", "T201"]
 
 [tool.poe.tasks]
 lint = "ruff check"
