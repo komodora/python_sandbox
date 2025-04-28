@@ -23,3 +23,12 @@ class TestClass:
         def test_four(self) -> None:
             x = "four"
             assert "o" in x  # noqa: S101
+
+
+class TestFixture:
+    def test_autouse_fixture(self) -> None:
+        print("test_autouse_fixture")
+
+    def test_fixture(self, func_fixture: str) -> None:
+        print("func_fixture")
+        print(func_fixture)
