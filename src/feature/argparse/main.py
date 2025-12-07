@@ -2,7 +2,7 @@ import argparse
 
 
 def main(args: argparse.Namespace) -> None:
-    print(args)  # noqa: T201
+    print(args)
 
 
 if __name__ == "__main__":
