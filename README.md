@@ -14,6 +14,12 @@
 pre-commit install
 ```
 
+## デザインパターン一覧
+
+- [event](src/design_pattern/event/README.md)
+- [registry](src/design_pattern/registry/README.md)
+- [singleton](src/design_pattern/singleton/README.md)
+
 ## 機能一覧
 
 - [argparse](src/feature/argparse/README.md)

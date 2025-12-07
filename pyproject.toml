@@ -17,10 +17,14 @@ dev = [
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["INP", "D", "COM812", "T201"]
+ignore = ["INP", "D", "COM812", "T201", "ANN", "RUF012"]
 
 [tool.poe.tasks]
 lint = "ruff check"
 typecheck = "mypy src"
 check = ["lint", "typecheck"]
 format = "ruff format"
+
+[tool.mypy]
+explicit_package_bases = true
+ignore_missing_imports = true
