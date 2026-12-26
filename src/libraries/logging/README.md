@@ -65,7 +65,7 @@ logger.info("user=%s", user_id)
 - `logging_app.py`: ログを設定する側の例. 入口で `logging.toml` を読み込んで設定し, `order_service` を呼び出す
 - `logging.toml`: ログの設定ファイル. `dictConfig` のスキーマに沿って書く
 - `test_order_service.py`, `test_logging_app.py`: 上の2つのテスト. ロガー名やレベルの使い分け, 設定の効き方を確かめる
-- `test_logging.py`: ロガーの親子関係, レベルによる絞り込み, 伝播, 出力の形式を確かめる学習用テスト
+- `test_logging.py`: 上の例では表れない logging の仕組み (ロガーの親子関係, ハンドラのレベル, 伝播の止め方など) を確かめる学習用テスト
 
 ## 実行
 

@@ -64,15 +64,6 @@ class Testロガーの取得:
 
 
 class Testレベルによる絞り込み:
-    def test_ロガーのレベル未満のログは出力されない(self, capture: Capture) -> None:
-        logger, stream = capture
-        logger.setLevel(logging.WARNING)
-
-        logger.info("info")
-        logger.warning("warning")
-
-        assert stream.getvalue() == "WARNING:warning\n"
-
     def test_ハンドラのレベル未満のログはそのハンドラから出力されない(
         self, isolated: Callable[[str], logging.Logger]
     ) -> None:
@@ -106,18 +97,6 @@ class Testレベルによる絞り込み:
 
 
 class Test親ロガーへの伝播:
-    def test_子ロガーのログは親ロガーのハンドラからも出力される(
-        self, isolated: Callable[[str], logging.Logger]
-    ) -> None:
-        parent = isolated("")
-        parent.setLevel(logging.DEBUG)
-        parent.propagate = False
-        stream = attach(parent)
-
-        isolated(".db").info("from child")
-
-        assert stream.getvalue() == "INFO:from child\n"
-
     def test_propagateをFalseにすると親ロガーに伝わらない(
         self, isolated: Callable[[str], logging.Logger]
     ) -> None:
@@ -131,46 +110,3 @@ class Test親ロガーへの伝播:
         child.info("from child")
 
         assert stream.getvalue() == ""
-
-
-class Test出力の内容:
-    def test_フォーマッタで出力の形式を決められる(self, capture: Capture) -> None:
-        logger, stream = capture
-        logger.handlers[0].setFormatter(
-            logging.Formatter("[%(levelname)s] %(name)s - %(message)s")
-        )
-
-        logger.info("hello")
-
-        assert stream.getvalue() == f"[INFO] {logger.name} - hello\n"
-
-    def test_引数はパーセント形式で埋め込まれる(self, capture: Capture) -> None:
-        logger, stream = capture
-
-        logger.info("user=%s, count=%d", "alice", 3)
-
-        assert stream.getvalue() == "INFO:user=alice, count=3\n"
-
-    def test_exceptionは例外のトレースバックも出力する(self, capture: Capture) -> None:
-        logger, stream = capture
-
-        try:
-            1 / 0  # noqa: B018
-        except ZeroDivisionError:
-            logger.exception("failed")
-
-        output = stream.getvalue()
-        assert output.startswith("ERROR:failed\n")
-        assert "Traceback" in output
-        assert "ZeroDivisionError: division by zero" in output
-
-
-class Testpytestのcaplog:
-    def test_caplogでログを記録して確かめられる(
-        self, logger_name: str, caplog: pytest.LogCaptureFixture
-    ) -> None:
-        with caplog.at_level(logging.INFO, logger=logger_name):
-            logging.getLogger(logger_name).info("captured")
-
-        assert caplog.messages == ["captured"]
-        assert caplog.records[0].levelname == "INFO"
