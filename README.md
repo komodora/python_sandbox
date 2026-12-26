@@ -45,6 +45,7 @@ uv sync
 - [abc](src/libraries/abc/README.md)
 - [argparse](src/libraries/argparse/README.md)
 - [logging](src/libraries/logging/README.md)
+- [pathlib](src/libraries/pathlib/README.md)
 
 ## 実装一覧
 
