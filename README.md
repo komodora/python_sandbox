@@ -39,6 +39,7 @@ uv sync
 
 - [frozendict](src/language/frozendict/README.md)
 - [lazy import](src/language/lazy_import/README.md)
+- [pattern matching](src/language/pattern_matching/README.md)
 
 ## ライブラリ一覧
 
