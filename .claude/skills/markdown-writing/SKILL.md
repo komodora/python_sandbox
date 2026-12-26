@@ -1,8 +1,8 @@
 ---
-globs: src/design_pattern/**/README.md
-alwaysApply: false
+name: markdown-writing
+description: マークダウンのドキュメント（README や解説ノートなど）を新規作成・更新するときの文体・構成のルール。マークダウンで説明文書を書く、と言われたときに使う。
 ---
-# デザインパターンマークダウン作成ルール
+# マークダウン作成ルール
 
 ## 文体
 - すべてのマークダウンファイルは**常体（だ・である調）**で記述する
