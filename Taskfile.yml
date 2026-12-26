@@ -13,6 +13,10 @@ tasks:
     desc: pytest でテストする
     cmds:
       - uv run pytest
+  coverage:
+    desc: テストを実行してカバレッジを計測する
+    cmds:
+      - uv run pytest --cov
   check:
     desc: lint, 型チェック, テストを順に実行する
     cmds:

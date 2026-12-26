@@ -13,6 +13,7 @@ dependencies = [
 dev = [
   "mypy>=1.15.0",
   "pytest>=8.3.5",
+  "pytest-cov>=7.1.0",
   "ruff>=0.11.7",
 ]
 
@@ -26,6 +27,15 @@ ignore = ["INP", "D", "COM812", "T201", "ANN", "RUF012", "ERA001", "CPY"]
 
 [tool.pytest.ini_options]
 testpaths = ["src"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["**/test_*.py", "**/conftest.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
 
 [tool.mypy]
 explicit_package_bases = true
