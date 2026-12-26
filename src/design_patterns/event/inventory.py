@@ -2,8 +2,8 @@ from collections import Counter
 from functools import cache
 
 from event import Event, EventType
-from event_store import EventStore
-from item import Item
+lazy from event_store import EventStore
+lazy from item import Item
 
 
 class Inventory:

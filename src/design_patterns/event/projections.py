@@ -1,7 +1,7 @@
 from collections import Counter, defaultdict
 
 from event import Event, EventType
-from item import Item
+lazy from item import Item
 
 
 def get_most_collected_items(
