@@ -3,7 +3,7 @@ name = "python-sandbox"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = []
 
 [dependency-groups]
@@ -15,7 +15,7 @@ dev = [
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["INP", "D", "COM812", "T201", "ANN", "RUF012", "ERA001"]
+ignore = ["INP", "D", "COM812", "T201", "ANN", "RUF012", "ERA001", "CPY"]
 
 [tool.mypy]
 explicit_package_bases = true
