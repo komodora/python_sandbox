@@ -16,7 +16,6 @@ task check                         # lint → 型チェック → テスト
 task lint | task typecheck | task test | task format
 uv run pytest src/language/frozendict -v                                   # ディレクトリ単位
 uv run pytest "src/language/frozendict/test_frozendict.py::Test浅い不変性"   # クラス単位
-uv run python src/design_patterns/event/main.py                            # サンプルの実行
 ```
 
 ## 構成
