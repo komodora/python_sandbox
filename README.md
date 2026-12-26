@@ -48,6 +48,7 @@ uv sync
 - [logging](src/libraries/logging/README.md)
 - [pathlib](src/libraries/pathlib/README.md)
 - [pydantic](src/libraries/pydantic/README.md)
+- [test](src/libraries/test/README.md)
 
 ## 実装一覧
 
