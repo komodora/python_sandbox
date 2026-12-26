@@ -30,16 +30,27 @@ task coverage
 
 ## レポートの読み方
 
+以下の関数を, 会員の場合だけテストしたとする.
+
+```python
+def apply_discount(price: int, *, is_member: bool) -> float:
+    if is_member:
+        price = price * 0.9
+    return price
 ```
-Name                                       Stmts   Miss Branch BrPart  Cover   Missing
---------------------------------------------------------------------------------------
-src/design_patterns/event/inventory.py        31      0      8      1    97%   20->16
+
+レポートは以下のようになる.
+
+```
+Name          Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------
+app.py            4      0      2      1    83%   2->4
 ```
 
 - `Stmts`, `Miss`: 実行できる行の数と, 実行されなかった行の数
 - `Branch`, `BrPart`: 分岐の数と, 片方にしか進まなかった分岐の数
-- `Missing`: 実行されなかった行の番号. `20->16` は「20行目から16行目へ進む分岐が一度も起きていない」という意味
-  - この例では, `elif` の条件が偽になる (追加でも削除でもないイベントが来る) 場合を試していない
+- `Missing`: 実行されなかった行の番号. `2->4` は「2行目から4行目へ進む分岐が一度も起きていない」という意味
+  - この例では全行を実行しているが, `if` の条件が偽になる (会員でない) 場合を試していないため100%にならない
 
 ## ファイル構成
 
