@@ -50,6 +50,7 @@ uv sync
 - [pathlib](src/libraries/pathlib/README.md)
 - [pydantic](src/libraries/pydantic/README.md)
 - [test](src/libraries/test/README.md)
+- [typing.Protocol](src/libraries/protocol/README.md)
 
 ## 実装一覧
 
