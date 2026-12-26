@@ -28,6 +28,7 @@ uv run pytest "src/language/frozendict/test_frozendict.py::Test浅い不変性" 
 ## 学習用テスト
 
 動作確認は print ではなく学習用テスト (t-wada の learning test の考え方) で保証する.
+テストは pytest で書く. `unittest.TestCase` は使わず, 素の `assert` と pytest の fixture を使う.
 
 - テスト名は仕様を日本語で書く (`def test_最初に使うまでモジュールは読み込まれない`).
 - まとまりはクラスで分ける (`class Test浅い不変性`)
