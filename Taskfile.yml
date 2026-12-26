@@ -9,11 +9,16 @@ tasks:
     desc: mypy で型チェックする
     cmds:
       - uv run mypy src
+  test:
+    desc: pytest でテストする
+    cmds:
+      - uv run pytest
   check:
-    desc: lint と型チェックを順に実行する
+    desc: lint, 型チェック, テストを順に実行する
     cmds:
       - task: lint
       - task: typecheck
+      - task: test
   format:
     desc: ruff でフォーマットする
     cmds:

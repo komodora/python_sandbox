@@ -17,6 +17,13 @@ dev = [
 select = ["ALL"]
 ignore = ["INP", "D", "COM812", "T201", "ANN", "RUF012", "ERA001", "CPY"]
 
+[tool.ruff.lint.per-file-ignores]
+# 学習用テストは assert で期待値を直接書き, テスト名は仕様を日本語で表す
+"**/test_*.py" = ["S101", "PLR2004", "PLC2401", "N802"]
+
+[tool.pytest.ini_options]
+testpaths = ["src"]
+
 [tool.mypy]
 explicit_package_bases = true
 ignore_missing_imports = true
