@@ -46,10 +46,10 @@ config = frozendict(host="localhost", port=8080)
 
 ## ファイル構成
 
-- `main.py`: frozendict の基本, ハッシュ可能であることの利点, 浅い不変性, MappingProxyType と frozenset との違いを順に確認する
+- `test_frozendict.py`: frozendict の基本, ハッシュ可能であることの利点, 浅い不変性, MappingProxyType と frozenset との違いを確かめる学習用テスト
 
 ## 実行
 
 ```
-uv run main.py
+uv run pytest src/language/frozendict -v
 ```
