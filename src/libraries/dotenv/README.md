@@ -26,12 +26,30 @@ database_url = os.environ["DATABASE_URL"]
 - `${VAR}` で他の変数を展開できる. 同じファイルに無ければ環境変数から, どこにも無ければ空文字に展開される
 - ファイルが無くてもエラーにならない
 
+## 標準的な書き方
+
+`app_settings.py` は, `.env` からアプリの設定を読み込む例.
+
+- `.env` はアプリの入口で1回だけ `load_dotenv` で読み込む. 本物の環境変数が優先されるため, 本番環境では `.env` を置かずに環境変数で設定できる
+- 設定は環境変数 (`os.environ`) から読み, 文字列から型に変換して dataclass にまとめる. 以降のコードは環境変数を直接読まない
+- 変換を `settings_from_env` に分け, 環境変数の代わりに dict を渡してテストできるようにする
+- 必須の項目が無いときや, 型に変換できないときは, 起動の時点でエラーにする
+- 実際の値を書いた `.env` は Git に含めず, 項目の一覧として `.env.example` を置く
+
 ## ファイル構成
 
+- `app_settings.py`: 標準的な書き方の例
+- `.env.example`: 設定項目の一覧. コピーして `.env` を作る
+- `test_app_settings.py`: `app_settings.py` のテスト. 設定の優先順位 (環境変数, `.env`, 既定値), 型の変換, 設定の誤りの扱いを確かめる
 - `test_dotenv.py`: 環境変数への読み込み, ファイルの書き方, 変数の展開を確かめる学習用テスト
 
 ## 実行
 
 ```
+# サンプルの実行
+cp src/libraries/dotenv/.env.example src/libraries/dotenv/.env
+uv run python src/libraries/dotenv/app_settings.py
+
+# テストの実行
 uv run pytest src/libraries/dotenv -v
 ```
