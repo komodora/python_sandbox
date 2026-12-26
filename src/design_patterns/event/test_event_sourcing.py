@@ -89,6 +89,15 @@ class Test在庫:
         with pytest.raises(ValueError, match="potion not in inventory"):
             inventory.remove_item(POTION)
 
+    def test_追加でも削除でもないイベントは在庫数に影響しない(
+        self, store: EventStore[Item], inventory: Inventory
+    ) -> None:
+        inventory.add_item(POTION)
+        # EventType に無い種類のイベントが記録された場合を再現する
+        store.append(Event("item_inspected", POTION))
+
+        assert inventory.get_count("potion") == 1
+
     def test_同じイベントストアから作った在庫は同じ状態になる(
         self, store: EventStore[Item], inventory: Inventory
     ) -> None:
@@ -134,3 +143,9 @@ class Test集計:
             "sword": {"castle", "dungeon"},
             "bow": {"forest"},
         }
+
+    def test_削除しても入手場所は残る(self, store: EventStore[Item]) -> None:
+        store.append(Event(EventType.ITEM_ADDED, BOW))
+        store.append(Event(EventType.ITEM_REMOVED, BOW))
+
+        assert get_item_origins(store.get_all_events()) == {"bow": {"forest"}}
