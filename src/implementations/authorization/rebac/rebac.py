@@ -1,0 +1,67 @@
+from collections.abc import Callable
+from enum import StrEnum
+
+
+class ActionType(StrEnum):
+    READ = "read"
+    WRITE = "write"
+
+
+class Group:
+    """グループクラス"""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+
+class User:
+    """ユーザークラス"""
+
+    def __init__(self, name: str, groups: list[Group] | None = None) -> None:
+        self.name = name
+        self.groups = groups or []
+
+
+class Document:
+    """ドキュメントクラス"""
+
+    def __init__(self, title: str, owner: User) -> None:
+        self.title = title
+        self.owner = owner
+
+
+# 関係の定義
+def is_owner(user: User, doc: Document) -> bool:
+    """ユーザーがドキュメントの所有者である関係"""
+    return doc.owner is user
+
+
+def is_member_of(user: User, group: Group) -> bool:
+    """ユーザーがグループのメンバーである関係"""
+    return group in user.groups
+
+
+def in_same_group(user1: User, user2: User) -> bool:
+    """2人のユーザーが同じグループに属している関係"""
+    return any(is_member_of(user2, group) for group in user1.groups)
+
+
+def is_owner_group_member(user: User, doc: Document) -> bool:
+    """ユーザーがドキュメントの所有者と同じグループに属している関係"""
+    return in_same_group(user, doc.owner)
+
+
+# 権限の定義: 操作ごとに, 許可の条件となる関係を並べる
+type RelationFn = Callable[[User, Document], bool]
+
+PERMISSIONS: dict[ActionType, list[RelationFn]] = {
+    # 所有者と, 所有者と同じグループのメンバーは読み取り可能
+    ActionType.READ: [is_owner, is_owner_group_member],
+    # 所有者のみ書き込み可能
+    ActionType.WRITE: [is_owner],
+}
+
+
+def allow(actor: User, action: ActionType, resource: Document) -> bool:
+    """関係ベースのアクセス制御を評価"""
+    return any(relation(actor, resource) for relation in PERMISSIONS[action])
