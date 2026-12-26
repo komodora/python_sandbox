@@ -1,0 +1,20 @@
+version: "3"
+
+tasks:
+  lint:
+    desc: ruff で lint する
+    cmds:
+      - uv run ruff check
+  typecheck:
+    desc: mypy で型チェックする
+    cmds:
+      - uv run mypy src
+  check:
+    desc: lint と型チェックを順に実行する
+    cmds:
+      - task: lint
+      - task: typecheck
+  format:
+    desc: ruff でフォーマットする
+    cmds:
+      - uv run ruff format
