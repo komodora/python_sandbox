@@ -27,14 +27,17 @@
 ```python
 from registry import Data, get_handler, register_handler
 
+
 # ハンドラーを登録
 @register_handler("pdf")
 def export_pdf(data: Data) -> None:
     print(f"Exporting PDF: {data}")
 
+
 @register_handler("json")
 def export_json(data: Data) -> None:
     print(f"Exporting JSON: {data}")
+
 
 # ハンドラーを取得して使用
 def export_data(data: Data, format: str) -> None:
@@ -46,7 +49,7 @@ def export_data(data: Data, format: str) -> None:
 
 ```python
 sample_data = {"name": "John Doe", "age": 30}
-export_data(sample_data, "pdf")   # "Exporting PDF: ..." を出力
+export_data(sample_data, "pdf")  # "Exporting PDF: ..." を出力
 export_data(sample_data, "json")  # "Exporting JSON: ..." を出力
 ```
 

@@ -1,4 +1,4 @@
-from collections.abc import Generator
+lazy from collections.abc import Generator
 
 import pytest
 

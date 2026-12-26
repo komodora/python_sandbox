@@ -1,4 +1,4 @@
-from event import Event
+lazy from event import Event
 
 
 class EventStore[T]:

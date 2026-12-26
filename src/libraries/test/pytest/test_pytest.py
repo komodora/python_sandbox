@@ -3,26 +3,26 @@ def add1(x: int) -> int:
 
 
 def test_1() -> None:
-    assert add1(1) == 2  # noqa: PLR2004, S101
+    assert add1(1) == 2
 
 
 class TestClass:
     def test_one(self) -> None:
         x = "one"
-        assert "o" in x  # noqa: S101
+        assert "o" in x
 
     def test_two(self) -> None:
         x = "two"
-        assert "o" in x  # noqa: S101
+        assert "o" in x
 
     class TestNestedClass:
         def test_three(self) -> None:
             x = "three"
-            assert "h" in x  # noqa: S101
+            assert "h" in x
 
         def test_four(self) -> None:
             x = "four"
-            assert "o" in x  # noqa: S101
+            assert "o" in x
 
 
 class TestFixture:

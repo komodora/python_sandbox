@@ -12,8 +12,12 @@ argparseは、コマンドラインの使いやすいIFを提供してくれる
 2. 引数定義の追加
 3. パースの実行
 
+## ファイル構成
+
+- `test_argparse.py`: 位置引数とフラグの受け取り方, エラーになる場合を確かめる学習用テスト
+
 ## 実行
 
 ```
-uv run main.py input output -v -f
+uv run pytest src/libraries/argparse -v
 ```

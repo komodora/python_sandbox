@@ -133,6 +133,7 @@ class CallableClass:
     def __call__(self, x):
         return x * 2
 
+
 obj = CallableClass()
 result = obj(5)  # 関数のように呼び出せる！
 print(result)  # 10
