@@ -42,6 +42,7 @@ uv sync
 
 ## ライブラリ一覧
 
+- [abc](src/libraries/abc/README.md)
 - [argparse](src/libraries/argparse/README.md)
 
 ## 実装一覧
