@@ -29,11 +29,11 @@ lazy from pathlib import Path
 
 ## ファイル構成
 
-- `main.py`: 読み込みとエラーが遅れる様子を, 経過時間と `sys.modules` で確認する
-- `heavy_module.py`: 読み込みに1秒かかるモジュール
+- `test_lazy_import.py`: 読み込みとエラーが遅れる様子, 書ける場所の制限を確かめる学習用テスト
+- `sample_module.py`: テストで遅延読み込みの対象にするモジュール
 
 ## 実行
 
 ```
-uv run main.py
+uv run pytest src/language/lazy_import -v
 ```
